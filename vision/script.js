@@ -1,3 +1,12 @@
+/* ---------- Camera selection ----------
+   MindAR always asks for the rear camera, so we adjust that request when you pick another one. */
+let chosenCamera = null;   // deviceId picked with the switch button
+const realGetUserMedia = navigator.mediaDevices?.getUserMedia.bind(navigator.mediaDevices);
+if (realGetUserMedia) navigator.mediaDevices.getUserMedia = constraints => {
+  if (chosenCamera && constraints.video) constraints = { ...constraints, video: { ...constraints.video, facingMode: undefined, deviceId: { exact: chosenCamera } } };
+  return realGetUserMedia(constraints);
+};
+
 /* ===== EDIT YOUR STANDEES HERE =====
    frontTarget : position of the front print in targets.mind (first image = 0)
    backTarget  : OPTIONAL position of a back image in targets.mind.
@@ -230,6 +239,7 @@ function setRecordingUI(on) {
   $("timer").hidden = !on;
   $("photoBtn").disabled = on;   // one capture at a time
   $("time").textContent = "0:00";
+  $("camBtn").disabled = on;
   $("recordBtn").classList.toggle("on", on);
   $("recordBtn").setAttribute("aria-label", on ? "Stop recording" : "Start recording");
 }
@@ -279,3 +289,35 @@ $("shareBtn").onclick = () => navigator.share({ files: [file] }).catch(e => {
 });
 $("closeBtn").onclick = closePreview;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modalOpen) closePreview(); });
+
+/* ---------- 5. Switch camera ---------- */
+let cameras = [], camIndex = 0, switching = false;
+
+scene.addEventListener("arReady", async () => {
+  switching = false;
+  try {
+    cameras = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+    const current = document.querySelector("#ar > video")?.srcObject?.getVideoTracks()[0]?.getSettings().deviceId;
+    camIndex = Math.max(0, cameras.findIndex(d => d.deviceId === current));
+  } catch (e) { cameras = []; }
+  $("camBtn").hidden = cameras.length < 2;
+  $("camBtn").disabled = !!recorder;
+});
+
+$("camBtn").onclick = () => {
+  if (switching || recorder || cameras.length < 2) return;
+  switching = true;
+  camIndex = (camIndex + 1) % cameras.length;
+  chosenCamera = cameras[camIndex].deviceId;
+  toast(`Camera: ${cameras[camIndex].label || camIndex + 1}`);
+  $("camBtn").disabled = $("photoBtn").disabled = $("recordBtn").disabled = true;
+  STANDEES.forEach((_, i) => {   // nothing is tracked while the camera restarts
+    Object.assign(st[i], { found: false, back: false, lostAt: 0, hist: [], peak: 0 });
+    $("front-" + i).object3D.visible = false;
+    $("back-" + i)?.object3D && ($("back-" + i).object3D.visible = false);
+    apply(i);
+  });
+  const ar = scene.systems["mindar-image-system"];
+  try { ar.stop(); } catch (e) {}
+  setTimeout(() => ar.start(), 300);
+};
