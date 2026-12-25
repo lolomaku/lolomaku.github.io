@@ -3,40 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Sticker AR</title>
+<title>LOLOVISION</title>
+<link rel="stylesheet" href="./style.css">
 <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
 <div id="ar"></div>
-<canvas id="compositor" style="position:fixed;left:-9999px;top:0" aria-hidden="true"></canvas>
-
-<div id="hud">
-  <div id="timer" hidden><i></i><span id="time">0:00</span></div>
-  <button id="flipBtn" class="pill" hidden>Flip view</button>
-  <div id="toast" role="status"></div>
-  <div id="controls">
-    <button class="round" id="photoBtn" aria-label="Take photo" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500L15 4Zm3 5a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Z"/></svg>
-    </button>
-    <button class="round" id="recordBtn" aria-label="Start recording" disabled><span class="dot"></span></button>
-    <button class="round" id="camBtn" aria-label="Switch camera" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5h-3.200L15 3H9L7.200 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 14H4V7h4.050l1.830-2h4.240l1.830 2H20Zm-8-1.500a4.500 4.500 0 0 0 3.900-2.250l-1.300-.75A3 3 0 0 1 12 16Zm0-9a4.500 4.500 0 0 0-3.900 2.250l1.300.75A3 3 0 0 1 12 9Z"/></svg>
-    </button>
-  </div>
-</div>
-
-<div id="modal" role="dialog" aria-modal="true" aria-label="Capture preview" hidden>
-  <div id="preview"></div>
-  <div id="actions">
-    <button id="saveBtn">Download</button>
-    <button id="shareBtn">Share / Save</button>
-    <button id="closeBtn">Back to camera</button>
-  </div>
-</div>
-
+<div id="label">LOLOVISION.ALPHA.TEST.0.28</div>
 <script src="./script.js"></script>
 </body>
 </html>
