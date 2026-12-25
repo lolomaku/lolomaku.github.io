@@ -1,5 +1,5 @@
 const STANDEES = [
-  { targetIndex: 0, png: "./overlay-0.png", scale: 1.4, offsetX: 0, offsetY: 0 },
+  { targetIndex: 0, png: "./overlay-0.png", scale: 3, offsetX: 0, offsetY: 0 },
   { targetIndex: 1, png: "./back-0.png", scale: 1, offsetX: 0, offsetY: 0 },
   { targetIndex: 2, png: "./back-1.png", scale: 1, offsetX: 0, offsetY: 0 },
   { targetIndex: 3, png: "./back-2.png", scale: 1, offsetX: 0, offsetY: 0 },
